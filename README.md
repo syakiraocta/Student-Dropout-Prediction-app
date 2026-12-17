@@ -1,68 +1,70 @@
 # 🎓 Sistem Prediksi Status Akademik & Kelulusan Mahasiswa
 
-Aplikasi web interaktif berbasis **Data Mining (Supervised Machine Learning - Multiclass Classification)** untuk memprediksi status akademik mahasiswa (**Dropout**, **Enrolled**, atau **Graduate**) serta membandingkan performa algoritma klasifikasi.
+Aplikasi web berbasis **Data Mining (Supervised Classification)** untuk memprediksi potensi status akademik mahasiswa (**Dropout**, **Enrolled**, atau **Graduate**) serta membandingkan performa beberapa algoritma klasifikasi. Proyek ini dibuat sebagai bagian dari Tugas Akhir mata kuliah Data Mining.
 
-> **Demo Aplikasi (Streamlit):** *(https://student-dropout-prediction-app-jnw3lrffaaekcukmvwarld.streamlit.app/)*
-
----
-
-## 📌 Latar Belakang & Tujuan
-Fenomena *student dropout* (putus kuliah) berdampak besar terhadap keberhasilan studi mahasiswa dan institusi pendidikan. Proyek ini bertujuan untuk:
-1. Membangun model klasifikasi *multiclass* guna memprediksi potensi status akhir mahasiswa secara dini.
-2. Membandingkan performa tiga algoritma klasifikasi: **Random Forest**, **XGBoost**, dan **Decision Tree**.
-3. Menyediakan antarmuka web interaktif untuk simulasi prediksi data mahasiswa baru (input manual maupun *batch* CSV).
+## 🌐 Demo Aplikasi
+* **Live App (Streamlit Community Cloud):** https://student-dropout-prediction-app-jnw3lrffaaekcukmvwarld.streamlit.app/
 
 ---
 
-## 📂 Dataset
+## 📊 Sumber Dataset
 * **Sumber:** UCI Machine Learning Repository (*Predict Students' Dropout and Academic Success*)
-* **Jumlah Data:** 4.424 baris data mahasiswa
-* **Target Kelas:**
-  * `0` — **Dropout** (Putus Kuliah)
-  * `1` — **Enrolled** (Masih Aktif Kuliah)
-  * `2` — **Graduate** (Lulus)
+* **ID Dataset:** 697
+* **Link Dataset:** https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success
+* **Target Kelas:** `Dropout` (0), `Enrolled` (1), `Graduate` (2)
 
 ---
 
-## ⚙️ Metodologi & Alur Proyek
-1. **Preprocessing Data (`01_preprocessing.ipynb`)**
-   * Pembersihan nama kolom dan *Label Encoding* pada variabel target.
-   * Pembagian data menjadi 80% data latih (*train*) dan 20% data uji (*test*) menggunakan *stratified split*.
-   * Penanganan ketidakseimbangan kelas (*class imbalance*) pada data latih menggunakan **SMOTE**.
-2. **Pemodelan & Evaluasi (`02_modeling.ipynb`)**
-   * Pelatihan dan perbandingan 3 algoritma: **Random Forest**, **XGBoost**, dan **Decision Tree**.
-   * Evaluasi menggunakan *Accuracy*, *Classification Report*, *Confusion Matrix*, *5-Fold Cross Validation*, dan *Feature Importance*.
-   * Optimasi model terbaik (*Random Forest*) menggunakan **GridSearchCV** (*Hyperparameter Tuning*).
-3. **Deployment (`app.py`)**
-   * Penyimpanan artefak model menggunakan `joblib` (`.pkl`).
-   * Pembuatan aplikasi web dengan **Streamlit** dan *hosting* gratis melalui **Streamlit Community Cloud**.
+## 🤖 Algoritma & Metodologi
+1. **Preprocessing Data:** Pembersihan data, *encoding* label target, pembagian data latih dan data uji (*train-test split*), serta penanganan ketidakseimbangan kelas menggunakan **SMOTE**.
+2. **Pemodelan Klasifikasi:**
+   * **Random Forest** (dengan *Hyperparameter Tuning* menggunakan `GridSearchCV` — model rekomendasi)
+   * **XGBoost**
+   * **Decision Tree**
+3. **Evaluasi Model:** Perbandingan metrik akurasi dan *feature importance* untuk melihat 10 faktor paling berpengaruh terhadap kelulusan/dropout mahasiswa.
 
 ---
 
-## 🚀 Fitur Aplikasi Web
+## 📂 Struktur File Repository
+```text
+├── 01_preprocessing.ipynb      # Notebook Google Colab: preprocessing & SMOTE
+├── 02_modeling.ipynb           # Notebook Google Colab: pelatihan, tuning, & evaluasi model
+├── app.py                      # Script utama aplikasi web Streamlit
+├── requirements.txt            # Daftar library Python yang dibutuhkan
+├── README.md                   # Dokumentasi proyek
+├── model_rf_tuned.pkl          # Model Random Forest hasil tuning
+├── model_xgboost.pkl           # Model XGBoost
+├── model_dt.pkl                # Model Decision Tree
+├── feature_columns.pkl         # Daftar urutan kolom fitur
+├── feature_medians.pkl         # Nilai median fitur untuk default input manual
+├── hasil_perbandingan.csv      # Tabel ringkasan performa ketiga model
+└── sample_uji.csv              # Contoh dataset uji untuk fitur Batch Prediction (Upload CSV)
+```
+
+---
+
+## ✨ Fitur Aplikasi
 * **Tab 1 — Simulasi Prediksi Mahasiswa:**
-  * *Input Manual:* Memasukkan data akademik 1 mahasiswa untuk melihat hasil prediksi dan grafik probabilitas tiap kelas.
-  * *Upload CSV (Batch Prediction):* Mengunggah file CSV (seperti `sample_uji.csv`) untuk memprediksi banyak data sekaligus dan mengunduh hasilnya.
+  * **Input Manual (1 Mahasiswa):** Memasukkan profil dan capaian akademik mahasiswa untuk melihat prediksi status beserta grafik probabilitasnya.
+  * **Upload File CSV (Batch Prediction):** Memprediksi banyak data mahasiswa sekaligus (misalnya menggunakan `sample_uji.csv`) dan mengunduh hasilnya dalam format CSV.
 * **Tab 2 — Perbandingan Performa Model:**
-  * Tabel & grafik batang perbandingan akurasi antar-algoritma.
-  * Visualisasi 10 fitur paling berpengaruh (*Feature Importance* dari Random Forest).
+  * Tabel dan grafik perbandingan akurasi antara Random Forest, XGBoost, dan Decision Tree.
+  * Grafik **10 Faktor Paling Berpengaruh (*Feature Importance*)** dari model Random Forest.
 
 ---
 
-## 🗂️ Struktur File Repository
-* `app.py` — Kode utama aplikasi web Streamlit
-* `requirements.txt` — Daftar *library* Python yang dibutuhkan
-* `model_rf_tuned.pkl` — Model Random Forest hasil *hyperparameter tuning*
-* `model_xgboost.pkl` — Model XGBoost
-* `model_dt.pkl` — Model Decision Tree
-* `feature_columns.pkl` — Urutan nama kolom fitur
-* `feature_medians.pkl` — Nilai median tiap fitur (nilai *default* input manual)
-* `hasil_perbandingan.csv` — Tabel ringkasan akurasi model
-* `sample_uji.csv` — Contoh file CSV untuk demo fitur *batch prediction*
-
----
-
-## 💻 Cara Menjalankan secara Lokal (Opsional)
-```bash
-pip install -r requirements.txt
-streamlit run app.py
+## 🚀 Cara Menjalankan Secara Lokal
+1. *Clone* repository ini:
+   ```bash
+   git clone [https://github.com/](https://github.com/)[username-kamu]/student-dropout-prediction-app.git
+   cd student-dropout-prediction-app
+   ```
+2. Pastikan menggunakan **Python 3.11** (agar kompatibel dengan `scikit-learn==1.6.1`).
+3. Instal semua dependensi:
+   ```bash
+   pip install -r requirements.txt
+   ```
+4. Jalankan aplikasi Streamlit:
+   ```bash
+   streamlit run app.py
+   ```
