@@ -1,0 +1,4 @@
+Algoritma,Akurasi
+Random Forest,75.71%
+XGBoost,76.27%
+Decision Tree,63.62%
