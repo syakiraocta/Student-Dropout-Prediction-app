@@ -2,7 +2,7 @@
 
 Aplikasi web interaktif berbasis **Data Mining (Supervised Machine Learning - Multiclass Classification)** untuk memprediksi status akademik mahasiswa (**Dropout**, **Enrolled**, atau **Graduate**) serta membandingkan performa algoritma klasifikasi.
 
-> **Demo Aplikasi (Streamlit):** *(tempel link `.streamlit.app` kalian di sini setelah berhasil di-deploy)*
+> **Demo Aplikasi (Streamlit):** *(https://student-dropout-prediction-app-jnw3lrffaaekcukmvwarld.streamlit.app/)*
 
 ---
 
